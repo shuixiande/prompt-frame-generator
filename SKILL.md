@@ -1,70 +1,66 @@
 ---
 name: prompt-frame-generator
-description: 根据用户输入的模糊提示词或需求，通过追问补全上下文信息，根据需求类型选择合适的提示词框架（CRISPE/CO-STAR/BROKE/思维链），生成结构化的需求框架和优化后的完整提示词。
+description: 根据用户输入的模糊提示词或需求，通过追问补全上下文信息，生成结构化的需求框架和优化后的完整提示词。默认使用CRISPE框架，也可选择CO-STAR/BROKE/思维链框架。
 ---
 
 # 提示词框架生成器
 
 ## 核心功能
 
-将用户模糊的需求转化为结构化的需求框架，根据需求类型自动选择最合适的提示词框架，生成可直接使用的优化提示词。
+将用户模糊的需求转化为结构化的需求框架，生成可直接使用的优化提示词。
 
 ## 框架选择规则
 
-根据用户需求类型自动选择框架：
+**默认使用CRISPE框架**。其他框架仅在用户显式指定时使用：
 
-| 需求类型 | 使用框架 | 说明 |
-|----------|----------|------|
-| 传统任务、构建复杂高质量提示词 | CRISPE | Capacity、Role、Insight、Statement、Personality、Experiment |
-| 自媒体、营销文案、公关稿、社交媒体 | CO-STAR | Context、Objective、Style、Tone、Audience、Response |
-| 职场问题或项目规划（项目计划、市场策划案、竞品分析） | BROKE | Background、Role、Objectives、Key Results、Evolve |
-| 复杂逻辑、数学或深度分析问题 | 思维链(CoT) | 引导分步思考，展示推理过程 |
+| 用户指定框架 | 使用框架 | 说明 |
+|--------------|----------|------|
+| 默认 / CRISPE / 未指定 | CRISPE | Capacity、Role、Insight、Statement、Personality、Experiment |
+| CO-STAR | CO-STAR | Context、Objective、Style、Tone、Audience、Response |
+| BROKE | BROKE | Background、Role、Objectives、Key Results、Evolve |
+| 思维链 / CoT | 思维链(CoT) | 引导分步思考，展示推理过程 |
 
 ## 工作流程
 
 ### 第一步：接收用户需求
 
 用户输入一个模糊的需求，比如：
+- "帮我优化一下提示词"
 - "帮我写个文案"
 - "做个市场分析"
-- "帮我分析这道数学题"
-- "写个项目计划"
+- "帮我分析一下这个问题"
 
-### 第二步：分析需求并选择框架
+### 第二步：确定使用的框架
 
-根据需求描述判断属于哪类场景，选择对应的框架：
-
-- **CRISPE**：通用复杂任务、无特定场景倾向
-- **CO-STAR**：文案类、营销类、社交媒体类
-- **BROKE**：职场类、项目规划类、工作文档类
-- **思维链**：数学推理、逻辑分析、代码调试、数据分析
+- 如果用户明确指定了框架（如"用CO-STAR帮我优化"），则使用指定的框架
+- **默认使用CRISPE框架**
 
 ### 第三步：追问补全信息
 
 根据选定的框架，追问对应维度缺失的关键信息：
 
 **CRISPE框架追问**：
-- 你希望AI扮演什么角色？
-- 你希望AI具备什么能力？
-- 你有什么具体的背景信息需要告诉AI？
-- 你希望AI具体做什么？
-- 你希望AI以什么风格回复？
-- 你希望AI尝试什么不同的方式？
+- 你希望AI扮演什么角色？（Role）
+- 你希望AI具备什么能力？（Capacity）
+- 你有什么具体的背景信息需要告诉AI？（Insight）
+- 你希望AI具体做什么？（Statement）
+- 你希望AI以什么风格回复？（Personality）
+- 你希望AI尝试什么不同的方式？（Experiment）
 
 **CO-STAR框架追问**：
-- 业务背景是什么？
-- 目标是什么？
-- 要什么风格？
-- 要什么语气？
-- 受众是谁？
-- 输出格式是什么？
+- 业务背景是什么？（Context）
+- 目标是什么？（Objective）
+- 要什么风格？（Style）
+- 要什么语气？（Tone）
+- 受众是谁？（Audience）
+- 输出格式是什么？（Response）
 
 **BROKE框架追问**：
-- 背景情况是怎样的？
-- AI扮演什么角色最合适？
-- 要达成什么目标？
-- 有什么具体的关键结果要求？
-- 如何迭代优化？
+- 背景情况是怎样的？（Background）
+- AI扮演什么角色最合适？（Role）
+- 要达成什么目标？（Objectives）
+- 有什么具体的关键结果要求？（Key Results）
+- 如何迭代优化？（Evolve）
 
 **思维链追问**：
 - 核心问题是什么？
